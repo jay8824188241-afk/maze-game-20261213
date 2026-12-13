@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — The Sunken Garden</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand"><span id="brand-lantern">✦</span><div><h1>Lantern Labyrinth</h1><p>The Sunken Garden</p></div></div>
+    <div class="stat"><label>Level</label><strong id="stat-level">1 · Sprout</strong></div>
+    <div class="stat"><label>Time</label><strong id="stat-time">00:00</strong></div>
+    <div class="stat"><label>Steps</label><strong id="stat-steps">0</strong></div>
+    <div class="stat"><label>Moon gems</label><strong id="stat-gems">0 / 5</strong></div>
+    <div class="stat"><label>Explored</label><strong id="stat-explored">0%</strong></div>
+    <div id="hud-buttons">
+      <button id="btn-hint" type="button">Hint ✧ <span id="hint-count">3</span></button>
+      <button id="btn-new" type="button">New maze</button>
+      <button id="btn-sound" type="button">Sound on</button>
+    </div>
+  </header>
+  <main id="stage">
+    <section id="board-wrap">
+      <canvas id="board" width="980" height="700" aria-label="Lantern Labyrinth maze board"></canvas>
+      <div id="overlay">
+        <div id="overlay-card">
+          <p id="overlay-kicker">A MOONLIT HEDGE MAZE</p>
+          <h2 id="overlay-title">Find the Golden Gate</h2>
+          <p id="overlay-text">Carry your lantern through the sunken garden. The map fills in as you walk — gather moon gems from the dead ends, then slip out through the glowing gate.</p>
+          <div id="overlay-stats"></div>
+          <button id="btn-start" type="button">Light the lantern →</button>
+          <p id="overlay-keys">WASD / arrow keys to walk · click a path to stroll there · H for a hint</p>
+        </div>
+      </div>
+    </section>
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <h3>Explorer's map</h3>
+        <canvas id="minimap" width="300" height="214" aria-label="Explorer map that fills as you walk"></canvas>
+        <p class="panel-note">Dark ground is still unknown. Every path you tread is inked in.</p>
+      </section>
+      <section class="panel" id="difficulty-panel">
+        <h3>Garden depth</h3>
+        <div id="difficulty-row">
+          <button type="button" data-difficulty="0" class="diff active">Sprout</button>
+          <button type="button" data-difficulty="1" class="diff">Grove</button>
+          <button type="button" data-difficulty="2" class="diff">Thicket</button>
+        </div>
+        <p class="panel-note" id="difficulty-note">A gentle 21×15 hedge maze.</p>
+      </section>
+      <section class="panel" id="legend-panel">
+        <h3>Legend</h3>
+        <ul id="legend">
+          <li><span class="swatch keeper"></span>Lantern keeper — that's you</li>
+          <li><span class="swatch gate"></span>Golden Gate — the way out</li>
+          <li><span class="swatch gem"></span>Moon gem — hidden in dead ends</li>
+          <li><span class="swatch hedge"></span>Hedge wall — impassable</li>
+        </ul>
+      </section>
+      <section class="panel" id="controls-panel">
+        <h3>How to play</h3>
+        <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk. Click any lit path and the keeper strolls there. <kbd>H</kbd> spends a hint to sparkle the true route for a few seconds (+10s).</p>
+      </section>
+    </aside>
+  </main>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
